@@ -1,0 +1,1272 @@
+/* ==========================================================================
+   LIGHTER DAYS 2.0 — EDITORIAL BOOK TYPOGRAPHY & PHYSICAL MATERIAL SYSTEM
+   No SaaS cards, no neon, no glassmorphism, no artificial gradients.
+   ========================================================================== */
+
+:root,
+[data-theme='classic-ivory'] {
+  --desk-bg: #D9CBB3;
+  --desk-border: #C4B49A;
+  --leather: #36251F;
+  --leather-dark: #241915;
+  --leather-stitch: #4E3930;
+  --paper-main: #F0E5CD;
+  --paper-secondary: #E7DAC0;
+  --paper-edge: #D8C8AA;
+  --paper-rule: rgba(70, 55, 43, 0.14);
+  --paper-rule-strong: rgba(70, 55, 43, 0.28);
+  --gold: #B18A50;
+  --gold-muted: rgba(177, 138, 80, 0.45);
+  --ink: #46372B;
+  --ink-muted: #705C4D;
+  --ink-faint: #8E7968;
+  --sage: #65715B;
+  --sage-soft: rgba(101, 113, 91, 0.15);
+  --ribbon: #6B2D26;
+  --ribbon-dark: #4C1E19;
+  --highlight-wash: rgba(177, 138, 80, 0.24);
+  --danger-ink: #7D3229;
+  --desk-ink: #3B2D23;
+  --spine-shadow-left: rgba(36, 25, 21, 0.16);
+  --spine-shadow-center: rgba(24, 16, 12, 0.28);
+}
+
+[data-theme='antique-paper'] {
+  --desk-bg: #C8B598;
+  --desk-border: #B39E7F;
+  --leather: #2E1E18;
+  --leather-dark: #1E130F;
+  --leather-stitch: #453027;
+  --paper-main: #E6D4B5;
+  --paper-secondary: #DAC5A2;
+  --paper-edge: #C6AF8A;
+  --paper-rule: rgba(59, 43, 32, 0.16);
+  --paper-rule-strong: rgba(59, 43, 32, 0.3);
+  --gold: #A97E41;
+  --gold-muted: rgba(169, 126, 65, 0.45);
+  --ink: #38281D;
+  --ink-muted: #634C3C;
+  --ink-faint: #816856;
+  --sage: #5A644E;
+  --sage-soft: rgba(90, 100, 78, 0.16);
+  --ribbon: #61261F;
+  --ribbon-dark: #421813;
+  --highlight-wash: rgba(169, 126, 65, 0.26);
+  --danger-ink: #752B22;
+  --desk-ink: #312319;
+  --spine-shadow-left: rgba(30, 19, 15, 0.2);
+  --spine-shadow-center: rgba(20, 12, 9, 0.32);
+}
+
+[data-theme='midnight-library'] {
+  --desk-bg: #161311;
+  --desk-border: #2A231E;
+  --leather: #211916;
+  --leather-dark: #120D0B;
+  --leather-stitch: #362924;
+  --paper-main: #241F1B;
+  --paper-secondary: #1E1916;
+  --paper-edge: #332B25;
+  --paper-rule: rgba(230, 218, 198, 0.11);
+  --paper-rule-strong: rgba(230, 218, 198, 0.24);
+  --gold: #C79E61;
+  --gold-muted: rgba(199, 158, 97, 0.42);
+  --ink: #E6DAC6;
+  --ink-muted: #B5A58F;
+  --ink-faint: #8A7B68;
+  --sage: #8A997D;
+  --sage-soft: rgba(138, 153, 125, 0.18);
+  --ribbon: #7E352D;
+  --ribbon-dark: #58221C;
+  --highlight-wash: rgba(199, 158, 97, 0.24);
+  --danger-ink: #D4796E;
+  --desk-ink: #D8CBB6;
+  --spine-shadow-left: rgba(0, 0, 0, 0.42);
+  --spine-shadow-center: rgba(0, 0, 0, 0.65);
+}
+
+[data-theme='sage-journal'] {
+  --desk-bg: #CBD0C3;
+  --desk-border: #B5BCB0;
+  --leather: #2D382E;
+  --leather-dark: #1D251E;
+  --leather-stitch: #414F42;
+  --paper-main: #F1ECE0;
+  --paper-secondary: #E6E0D1;
+  --paper-edge: #D2CBB9;
+  --paper-rule: rgba(51, 58, 49, 0.14);
+  --paper-rule-strong: rgba(51, 58, 49, 0.28);
+  --gold: #AC8A52;
+  --gold-muted: rgba(172, 138, 82, 0.45);
+  --ink: #323930;
+  --ink-muted: #5B6458;
+  --ink-faint: #798276;
+  --sage: #4E634B;
+  --sage-soft: rgba(78, 99, 75, 0.16);
+  --ribbon: #52644F;
+  --ribbon-dark: #384636;
+  --highlight-wash: rgba(172, 138, 82, 0.22);
+  --danger-ink: #7C352C;
+  --desk-ink: #2B322A;
+  --spine-shadow-left: rgba(29, 37, 30, 0.18);
+  --spine-shadow-center: rgba(20, 26, 20, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--desk-bg);
+  color: var(--ink);
+  font-family: 'Lora', 'Libre Baskerville', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Font scale preferences for e-book reading */
+[data-font-size='small'] {
+  --book-body-size: 0.88rem;
+  --quote-display-size: 1.24rem;
+}
+[data-font-size='medium'] {
+  --book-body-size: 0.95rem;
+  --quote-display-size: 1.4rem;
+}
+[data-font-size='large'] {
+  --book-body-size: 1.04rem;
+  --quote-display-size: 1.56rem;
+}
+
+/* Letterpress Quote E-Book Page Layouts */
+.chapter-opener-plate {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.2rem 1.1rem;
+}
+
+.chapter-opener-ornament {
+  width: 56px;
+  height: 1px;
+  background-color: var(--gold);
+  margin: 1.1rem auto;
+  opacity: 0.78;
+}
+
+.quote-leaf-layout {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0.35rem;
+}
+
+.quote-passage-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+.quote-blockquote {
+  margin: 0 0 1.05rem;
+  padding: 0;
+  font-family: 'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;
+  font-size: var(--quote-display-size, 1.4rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.quote-attribution {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 0.18rem;
+}
+
+.quote-source {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.25rem;
+}
+
+.quote-ornament-rule {
+  width: 42px;
+  height: 1px;
+  background-color: var(--gold);
+  opacity: 0.75;
+  margin: 0 0 1.05rem;
+}
+
+.quote-reflection {
+  font-family: 'Lora', Georgia, serif;
+  font-size: var(--book-body-size, 0.95rem);
+  line-height: 1.72;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Typography utilities */
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Desk Environment */
+.desk-stage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem 1rem;
+  background-color: var(--desk-bg);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+}
+
+/* Top Desk Marginalia Bar (Quiet, unobtrusive book index & utilities) */
+.desk-topbar {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 1px solid var(--desk-border);
+  color: var(--desk-ink);
+}
+
+.desk-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  color: var(--desk-ink);
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+  text-align: left;
+}
+
+.desk-brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.desk-brand-owner {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+.desk-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.desk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--desk-ink);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.34rem 0.6rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.desk-btn:hover,
+.desk-btn:focus-visible {
+  border-color: var(--desk-border);
+  background-color: rgba(70, 55, 43, 0.06);
+  outline: none;
+}
+
+.desk-btn.is-active {
+  border-color: var(--gold);
+  color: var(--ink);
+  background-color: var(--paper-secondary);
+}
+
+/* ==========================================================================
+   CLOSED 3D LEATHER HARDCOVER
+   ========================================================================== */
+.closed-book-scene {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1.5rem 1rem;
+  perspective: 1800px;
+}
+
+.hardcover-3d-wrapper {
+  position: relative;
+  width: min(430px, 86vw);
+  aspect-ratio: 0.71 / 1;
+  max-height: 76vh;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* Realistic Stacked Paper Fore-Edge & Bottom Thickness under Cover */
+.hardcover-paper-block {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 16px;
+  right: -10px;
+  background-color: var(--paper-main);
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    1px 0 0 var(--paper-edge),
+    2px 0 0 var(--paper-main),
+    3px 0 0 var(--paper-edge),
+    4px 0 0 var(--paper-secondary),
+    5px 0 0 var(--paper-edge),
+    6px 0 0 var(--paper-main),
+    7px 0 0 var(--paper-edge),
+    18px 26px 38px rgba(18, 12, 9, 0.38),
+    6px 10px 16px rgba(18, 12, 9, 0.22);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--paper-main) 0px,
+    var(--paper-main) 2px,
+    var(--paper-edge) 2px,
+    var(--paper-edge) 3px
+  );
+}
+
+/* Back Leather Board */
+.hardcover-back-board {
+  position: absolute;
+  inset: 4px -13px -4px 4px;
+  background-color: var(--leather-dark);
+  border-radius: 3px 6px 6px 3px;
+  z-index: -1;
+}
+
+/* Ribbon Bookmark Peeking from Bottom of Closed Book */
+.closed-ribbon-tail {
+  position: absolute;
+  bottom: -24px;
+  left: 44%;
+  width: 18px;
+  height: 32px;
+  background-color: var(--ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.28);
+  z-index: -1;
+}
+
+/* Front Leather Cover */
+.hardcover-front {
+  position: absolute;
+  inset: 0;
+  background-color: var(--leather);
+  border-radius: 3px 6px 6px 3px;
+  transform-origin: left center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.4rem 2.2rem 2rem 2.8rem;
+  box-shadow:
+    inset 2px 0 4px rgba(255, 245, 225, 0.07),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.45),
+    4px 8px 22px rgba(18, 12, 9, 0.34);
+  border: 1px solid var(--leather-dark);
+  overflow: hidden;
+}
+
+/* Subtle Leather Grain via Fine SVG Pattern */
+.hardcover-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.45) 1px, transparent 0);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+/* Spine Hinge Groove (French Joint) */
+.hardcover-spine-hinge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  background-color: var(--leather-dark);
+  border-right: 2px solid rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset -3px 0 5px rgba(0, 0, 0, 0.5),
+    2px 0 3px rgba(255, 235, 200, 0.05);
+}
+
+/* Raised Hub Bands on Spine */
+.spine-band {
+  position: absolute;
+  left: 0;
+  width: 28px;
+  height: 4px;
+  background-color: var(--leather);
+  border-top: 1px solid rgba(255, 235, 200, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+/* Blind-Tooled & Gold-Ruled Inner Cover Frame */
+.hardcover-inner-frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  border: 1px solid var(--gold-muted);
+  outline: 1px solid rgba(0, 0, 0, 0.45);
+  outline-offset: 5px;
+  padding: 2.2rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.embossed-edition {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.82;
+}
+
+.embossed-centerpiece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin: auto 0;
+}
+
+.embossed-ornament-rule {
+  width: 54px;
+  height: 1px;
+  background-color: var(--gold);
+  opacity: 0.65;
+}
+
+.embossed-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.72);
+  line-height: 1.2;
+}
+
+.embossed-subtitle {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  opacity: 0.88;
+}
+
+.embossed-owner-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.embossed-owner-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--gold);
+  opacity: 0.72;
+}
+
+.embossed-owner-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+}
+
+.open-journal-trigger {
+  margin-top: 1.5rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background-color: var(--paper-main);
+  border: 1px solid var(--leather);
+  padding: 0.6rem 1.65rem;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(24, 16, 12, 0.16);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.open-journal-trigger:hover,
+.open-journal-trigger:focus-visible {
+  background-color: var(--paper-secondary);
+  transform: translateY(-1px);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   OPEN HARDCOVER BOOK SPREAD & PAGE-FLIP ENGINE
+   ========================================================================== */
+.open-book-workspace {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0;
+}
+
+/* Leather Hardcover Casing Behind Open Pages */
+.open-book-casing {
+  position: relative;
+  background-color: var(--leather);
+  padding: 10px 14px 12px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--leather-dark);
+  box-shadow:
+    0 24px 48px rgba(18, 12, 9, 0.34),
+    0 6px 16px rgba(18, 12, 9, 0.2),
+    inset 0 0 0 1px rgba(177, 138, 80, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stacked Paper Block Thickness on Left & Right Edges of Open Book */
+.open-book-paper-stack {
+  position: relative;
+  background-color: var(--paper-secondary);
+  box-shadow:
+    -5px 0 0 -1px var(--paper-main),
+    -6px 0 0 -1px var(--paper-edge),
+    -9px 0 0 -2px var(--paper-secondary),
+    -10px 0 0 -2px var(--paper-edge),
+    5px 0 0 -1px var(--paper-main),
+    6px 0 0 -1px var(--paper-edge),
+    9px 0 0 -2px var(--paper-secondary),
+    10px 0 0 -2px var(--paper-edge);
+}
+
+.open-book-paper-stack.is-mobile {
+  box-shadow:
+    4px 0 0 -1px var(--paper-main),
+    5px 0 0 -1px var(--paper-edge),
+    7px 0 0 -2px var(--paper-secondary);
+}
+
+/* Central Spine Binding Crease (Desktop Two-Page Spread) */
+.book-central-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 15;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--spine-shadow-left) 35%,
+    var(--spine-shadow-center) 50%,
+    var(--spine-shadow-left) 65%,
+    transparent 100%
+  );
+}
+
+.book-central-stitch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: var(--paper-rule-strong);
+  pointer-events: none;
+  z-index: 16;
+}
+
+/* Physical Silk Ribbon Bookmark */
+.book-ribbon-bookmark {
+  position: absolute;
+  top: -12px;
+  left: calc(50% + 26px);
+  z-index: 25;
+  width: 22px;
+  height: 54px;
+  background-color: var(--ribbon);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.28);
+  transition: height 0.22s ease, background-color 0.2s ease;
+}
+
+.book-ribbon-bookmark.is-mobile {
+  left: auto;
+  right: 26px;
+}
+
+.book-ribbon-bookmark:hover,
+.book-ribbon-bookmark:focus-visible {
+  height: 64px;
+  outline: none;
+}
+
+.book-ribbon-bookmark.is-current-spread {
+  height: 68px;
+  box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.book-ribbon-bookmark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3px;
+  right: 3px;
+  bottom: 12px;
+  border-left: 1px dashed rgba(255, 235, 205, 0.25);
+  border-right: 1px dashed rgba(255, 235, 205, 0.25);
+}
+
+/* Fix upstream page-flip CSS wrapper class typo (.sft__wrapper -> .stf__wrapper) */
+.stf__parent {
+  position: relative;
+  display: block;
+}
+
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.stf__block {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Individual Book Page inside react-pageflip */
+.book-page {
+  background-color: var(--paper-main);
+  color: var(--ink);
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--paper-edge);
+  border-bottom: 1px solid var(--paper-edge);
+  user-select: text;
+}
+
+.book-page.--left {
+  border-right: 1px solid var(--paper-rule);
+  box-shadow: inset -18px 0 26px -16px var(--spine-shadow-left);
+}
+
+.book-page.--right {
+  border-left: 1px solid var(--paper-rule);
+  box-shadow: inset 18px 0 26px -16px var(--spine-shadow-left);
+}
+
+.book-page-inner {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.85rem 1.1rem;
+  position: relative;
+}
+
+@media (max-width: 899px) {
+  .book-page-inner {
+    padding: 1.1rem 1.2rem 0.95rem;
+  }
+}
+
+/* Running Page Header */
+.page-running-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--paper-rule);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Scrollable Page Body */
+.page-body-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  font-size: var(--book-body-size, 0.94rem);
+  line-height: var(--book-line-height, 1.72);
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-edge) transparent;
+}
+
+.page-body-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.page-body-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--paper-edge);
+  border-radius: 3px;
+}
+
+/* Running Page Footer & Page Numbers */
+.page-running-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.45rem;
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--paper-rule);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.page-turn-inline-btn {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 0.1rem 0.35rem;
+  transition: color 0.18s ease;
+}
+
+.page-turn-inline-btn:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.page-turn-inline-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ==========================================================================
+   EDITORIAL CHAPTER ELEMENTS & WRITING SURFACES
+   ========================================================================== */
+.chapter-numeral {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.2rem;
+}
+
+.chapter-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+  line-height: 1.18;
+}
+
+.chapter-epigraph {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.85rem;
+  line-height: 1.55;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--paper-rule);
+  margin: 0.85rem 0;
+}
+
+.field-label {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.field-subprompt {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.35rem;
+}
+
+/* Ruled Paper Textareas & Inputs */
+.journal-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--paper-rule-strong);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: var(--book-body-size, 0.94rem);
+  padding: 0.3rem 0.1rem;
+  transition: border-color 0.2s ease;
+}
+
+.journal-input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+.journal-input::placeholder,
+.journal-textarea::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+  opacity: 0.78;
+}
+
+.journal-textarea {
+  width: 100%;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent calc(1.72em - 1px),
+    var(--paper-rule) calc(1.72em - 1px),
+    var(--paper-rule) 1.72em
+  );
+  background-attachment: local;
+  border: none;
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: var(--book-body-size, 0.94rem);
+  line-height: 1.72em;
+  padding: 0.1rem 0.15rem;
+  resize: vertical;
+}
+
+.journal-textarea:focus {
+  outline: none;
+}
+
+.journal-textarea.unruled {
+  background-image: none;
+  border: 1px solid var(--paper-rule);
+  padding: 0.65rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Editorial Ink Buttons */
+.ink-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background-color: var(--paper-secondary);
+  border: 1px solid var(--paper-rule-strong);
+  padding: 0.38rem 0.75rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ink-btn:hover:not(:disabled),
+.ink-btn:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.ink-btn.primary {
+  background-color: var(--ink);
+  color: var(--paper-main);
+  border-color: var(--ink);
+}
+
+.ink-btn.primary:hover:not(:disabled) {
+  opacity: 0.92;
+  border-color: var(--gold);
+}
+
+.ink-btn.danger {
+  color: var(--danger-ink);
+  border-color: rgba(125, 50, 41, 0.38);
+}
+
+.ink-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Mood Stamps (Editorial text pills, zero emojis) */
+.mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.mood-stamp {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid var(--paper-rule-strong);
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mood-stamp:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.mood-stamp.selected {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--ink);
+}
+
+/* Table of Contents Dot Leaders */
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.toc-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0.22rem 0;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.toc-item-btn:hover .toc-chapter-title {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.toc-numeral {
+  width: 2.1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.toc-chapter-title {
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.toc-chapter-sub {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-left: 0.3rem;
+}
+
+.toc-leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--paper-rule-strong);
+  margin: 0 0.25rem;
+}
+
+.toc-folio {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Bottom Chapter Quick-Tab Strip (Discreet book index) */
+.desk-chapter-strip {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 1220px;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--desk-border);
+}
+
+.chapter-index-pill {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.58rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--desk-ink);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.chapter-index-pill:hover {
+  border-color: var(--desk-border);
+}
+
+.chapter-index-pill.active {
+  background-color: var(--paper-main);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* Paper Sheet Modals (Calendar Index, Settings, Auth, Export) */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(18, 12, 9, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.paper-modal {
+  width: min(640px, 96vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--paper-main);
+  color: var(--ink);
+  border: 2px solid var(--leather);
+  box-shadow: 0 22px 48px rgba(12, 8, 6, 0.45);
+  padding: 1.6rem 1.85rem;
+  border-radius: 3px;
+}
+
+@media (max-width: 640px) {
+  .desk-stage {
+    padding: 0.45rem 0.5rem 0.65rem;
+  }
+  .paper-modal {
+    padding: 1.15rem 1.1rem;
+  }
+  .desk-brand-owner {
+    display: none;
+  }
+  .open-book-casing {
+    padding: 6px 8px 8px 8px;
+  }
+}
+
+/* Highlighted text inside saved entries */
+mark.journal-highlight {
+  background-color: var(--highlight-wash);
+  color: inherit;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Breathing Cadence Ring (Chapter IV) */
+.breathing-vessel {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0.75rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breathing-outer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--paper-rule-strong);
+}
+
+.breathing-inner-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage);
+  background-color: var(--sage-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 0.88;
+  border: 1px solid var(--paper-rule);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 2px;
+}
+
+.calendar-cell.is-empty {
+  border-color: transparent;
+  cursor: default;
+}
+
+.calendar-cell.has-entry {
+  background-color: var(--paper-secondary);
+  border-color: var(--gold-muted);
+  font-weight: 600;
+}
+
+.calendar-cell.is-selected {
+  border-color: var(--ink);
+  outline: 1px solid var(--gold);
+}
+
+.calendar-cell-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--sage);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
