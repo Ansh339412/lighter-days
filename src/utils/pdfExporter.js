@@ -200,11 +200,13 @@ export function generateQuotesEbookPdf({ settings = {}, options = {}, keptQuoteI
       doc.line(marginX, y, marginX + 48, y);
       y += 22;
 
-      doc.setFont('times', 'normal');
-      doc.setFontSize(10.5);
-      doc.setTextColor(70, 55, 43);
-      const refLines = doc.splitTextToSize(q.reflection, usableWidth);
-      doc.text(refLines, marginX, y);
+      if (q.reflection) {
+        doc.setFont('times', 'normal');
+        doc.setFontSize(10.5);
+        doc.setTextColor(70, 55, 43);
+        const refLines = doc.splitTextToSize(q.reflection, usableWidth);
+        doc.text(refLines, marginX, y);
+      }
     });
   });
 

@@ -1,7 +1,10 @@
 // =============================================================================
 // LIGHTER DAYS — AN ALL-ROUNDER MOTIVATIONAL QUOTES HARDCOVER E-BOOK
 // Curated across Discipline, Resilience, Stillness, Craft, Character & Action.
+// Combines the original 30 enduring passages with 100 Lighter Days originals.
 // =============================================================================
+
+import { ORIGINAL_LIGHTER_DAYS_PASSAGES } from '../data/originalPassages.js';
 
 export const THEMES = [
   {
@@ -53,7 +56,7 @@ export const DEFAULT_EBOOK_SETTINGS = {
   lastOpenedPage: 2,
 };
 
-export const EBOOK_CHAPTERS = [
+export const BASE_EBOOK_CHAPTERS = [
   {
     id: 'chapter-1',
     numeral: 'I',
@@ -422,6 +425,41 @@ export const EBOOK_CHAPTERS = [
   },
 ];
 
+// Merge the original 30 passages with the 100 Lighter Days original passages
+// while preserving sequential numbering (01..130) and chapter attribution.
+let runningPassageCounter = 0;
+
+export const EBOOK_CHAPTERS = BASE_EBOOK_CHAPTERS.map((chapter) => {
+  const existingWithChapter = chapter.quotes.map((q) => ({
+    ...q,
+    chapterId: chapter.id,
+    isClassic: true,
+  }));
+
+  const addedOriginals = ORIGINAL_LIGHTER_DAYS_PASSAGES.filter(
+    (p) => p.chapterId === chapter.id
+  );
+
+  const combinedQuotes = [...existingWithChapter, ...addedOriginals].map((item) => {
+    runningPassageCounter += 1;
+    const formattedNumber = String(runningPassageCounter).padStart(2, '0');
+    return {
+      ...item,
+      number: formattedNumber,
+    };
+  });
+
+  return {
+    ...chapter,
+    quotes: combinedQuotes,
+  };
+});
+
+export const TOTAL_PASSAGES_COUNT = EBOOK_CHAPTERS.reduce(
+  (sum, ch) => sum + ch.quotes.length,
+  0
+);
+
 // Build the flat ordered sequence of physical pages in the hardcover book
 export function buildBookPages() {
   const pages = [];
@@ -436,16 +474,6 @@ export function buildBookPages() {
   const chapterStartIndices = {};
 
   EBOOK_CHAPTERS.forEach((chapter) => {
-    // Ensure each chapter opener sits cleanly on a Verso (even index) soDesktop opens a balanced spread!
-    if (pages.length % 2 !== 0) {
-      // Pad with an ornamental interlude/colophon ornament if needed — wait:
-      // Let's check parity:
-      // Ch1: opener(1) + 5 quotes = 6 pages (even!) -> indices 2..7
-      // Ch2: opener(1) + 5 quotes = 6 pages (even!) -> indices 8..13
-      // Ch3: opener(1) + 5 quotes = 6 pages (even!) -> indices 14..19
-      // Ch4: opener(1) + 5 quotes = 6 pages (even!) -> indices 20..25
-      // Ch5: opener(1) + 4 quotes = 5 pages -> let's check! If Ch5 & Ch6 have 5 quotes each (or we check parity), every chapter starts on an exact Verso!
-    }
     chapterStartIndices[chapter.id] = pages.length;
     pages.push({
       type: 'chapter-opener',

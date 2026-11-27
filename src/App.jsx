@@ -21,6 +21,7 @@ import {
 import {
   DEFAULT_EBOOK_SETTINGS,
   EBOOK_CHAPTERS,
+  TOTAL_PASSAGES_COUNT,
   buildBookPages,
   getFolioLabel,
 } from './constants/journalConfig.js';
@@ -120,7 +121,7 @@ const ConnectedEbookLeaf = React.forwardRef(function ConnectedEbookLeaf({ pageIn
             {ctx.settings.displayName}
           </div>
           <div className="font-ui" style={{ fontSize: '0.68rem', color: 'var(--ink-muted)', marginTop: '0.25rem' }}>
-            Six Chapters · Thirty Enduring Passages
+            Six Chapters · {TOTAL_PASSAGES_COUNT} Enduring Passages
           </div>
         </div>
 
@@ -322,7 +323,7 @@ const ConnectedEbookLeaf = React.forwardRef(function ConnectedEbookLeaf({ pageIn
         <p className="quote-attribution">— {quoteObj.author}</p>
         {quoteObj.source && <p className="quote-source">{quoteObj.source}</p>}
         <div className="quote-ornament-rule" aria-hidden="true" />
-        <p className="quote-reflection">{quoteObj.reflection}</p>
+        {quoteObj.reflection && <p className="quote-reflection">{quoteObj.reflection}</p>}
       </article>
     );
   } else if (pageDescriptor.type === 'kept-passages') {
@@ -875,7 +876,7 @@ export default function App() {
               className="font-serif-body"
               style={{ fontSize: '0.8rem', fontStyle: 'italic', color: 'var(--desk-ink)', opacity: 0.78 }}
             >
-              Six chapters · Thirty enduring passages · Drag corners or swipe to turn leaves
+              Six chapters · {TOTAL_PASSAGES_COUNT} enduring passages · Drag corners or swipe to turn leaves
             </span>
           )}
         </footer>
